@@ -85,40 +85,6 @@ function evaluate(input){
     }
     updateDisplay();
   }
-    // IF both operands are und
-      //   IF number
-        //     operand1 = input
-    // ELSE IF only operand1
-      //   IF operator and is not '='
-      //     operator = input
-      //   ELSE IF number
-      //     operand1 = operand1 * 10 + input
-    // ELSE IF operand1 and operator
-    //   IF operator and is not '='
-    //     operator = input
-    //   ELSE IF number
-    //     operand2 = input
-    // ELSE IF operand1 and operator and operand2 and no result - 1 + 2
-    //   IF operator
-    //     result = evaluate
-    //     IF not '='
-    //       operand1 = result
-    //       operator = input
-    //       operand2 = und
-    //       result = und
-    //   ELSE IF number 
-    //     operand2 = operand2 * 10 + input
-    // ELSE IF operand1 and operator and operand2 and result - 1 + 2 = 3
-    //   IF operator and not '='
-    //     operand1 = result
-    //     operator = input
-    //     operand2 = und
-    //     result = und
-    //   ELSE IF number
-    //     operand1 = input
-    //     operator = und
-    //     operand2 = und
-    //     result = und
 }
 
 function updateDisplay(){
@@ -139,15 +105,6 @@ function clearDisplay(){
   divInput.textContent = '0';
   divOutput.textContent = '';
 }
-// function buttonPress(button){
-//   let operators = ['+', '-', '*', '/', '='];
-//   let input;
-//   if (operators.includes(button.textContent)){
-//     input = button.textContent;
-//   }
-//   input = button.textContent - ''; //convert string to number
-//   evaluate(button.textContent);
-// }
 
 function createButton(content){
   let button = document.createElement('button');
