@@ -1,17 +1,17 @@
 function add(a, b){
-  return a + b;
+  return Math.round(((a + b) + Number.EPSILON) * 100) / 100;
 }
 
 function substract(a, b){
-  return a - b;
+  return Math.round(((a - b) + Number.EPSILON) * 100) / 100;
 }
 
 function multiply(a, b){
-  return a * b;
+  return Math.round(((a * b) + Number.EPSILON) * 100) / 100;
 }
 
 function divide(a, b){
-  return a / b;
+  return Math.round(((a / b) + Number.EPSILON) * 100) / 100;
 }
 
 function operate(operand1, operand2, operator){
@@ -30,29 +30,31 @@ function operate(operand1, operand2, operator){
 }
 
 function evaluate(input){
-  if (operand1 === undefined){
+  if (operand1 === undefined && input !== '='){
     if (!operators.includes(input)){
       operand1 = input - '';
     }
     updateDisplay();
   }
-  else if (operator === undefined && operand2 === undefined){
-    if (operators.includes(input) && input != '='){
+  else if (operator === undefined && operand2 === undefined && input !== '='){
+    if (operators.includes(input)){
       operator = input;
     }
     else {
       operand1 = operand1 * 10 + (input - '');
     }
+    updateDisplay();
   }
-  else if (operand2 === undefined){
-    if (operators.includes(input) && input != '='){
+  else if (operand2 === undefined && input !== '='){
+    if (operators.includes(input)){
       operator = input;
     }
     else {
       operand2 = input - '';
     }
+    updateDisplay();
   }
-  else if (result === undefined){
+  else if (result === undefined && operand2 !== undefined){
     if (operators.includes(input)){
       result = operate(operand1, operand2, operator)
       if (input !== '='){
@@ -65,10 +67,11 @@ function evaluate(input){
     else {
       operand2 = operand2 * 10 + (input - '');
     }
+    updateDisplay();
   }
   
-  else {
-    if (operators.includes(input) && input !== '='){
+  else if (input !== '='){
+    if (operators.includes(input)){
       operand1 = result;
       operator = input;
       operand2 = undefined;
@@ -80,6 +83,7 @@ function evaluate(input){
       operand2 = undefined;
       result = undefined;
     }
+    updateDisplay();
   }
     // IF both operands are und
       //   IF number
